@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Tornike Khutsishvili" />
+    <meta
+      name="description"
+      content="To-do app, To-Do app, ToDo app, todo application"
+    />
+
+    <title>ჩემი დავალებები</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" crossorigin href="/assets/index-CvWbnsmN.css">
+  </head>
+  <body>
+    <!-- ფონის ანიმაციური ბურთები -->
+    <div class="bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+      <!-- სათაური -->
+      <header class="header">
+        <div class="header-icon">✦</div>
+        <h1>ჩემი დავალებები</h1>
+        <p class="subtitle">ორგანიზებულად, ეფექტურად</p>
+      </header>
+
+      <!-- ახალი დავალების ველი -->
+      <div class="input-section">
+        <div class="input-wrapper">
+          <span class="input-icon">+</span>
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="ჩაწერე ახალი დავალება..."
+            autocomplete="off"
+          />
+          <button type="button" id="addBtn" aria-label="დამატება">
+            <span>დამატება</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M8 1v14M1 8h14"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ფილტრების ღილაკები -->
+      <div class="filters">
+        <button type="button" class="filter-btn active" data-filter="all">ყველა</button>
+        <button type="button" class="filter-btn" data-filter="active">აქტიური</button>
+        <button type="button" class="filter-btn" data-filter="completed">შესრულებული</button>
+      </div>
+
+      <!-- სტატისტიკის ბლოკი -->
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-number" id="totalCount">0</span>
+          <span class="stat-label">სულ</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-number accent-green" id="completedCount">0</span>
+          <span class="stat-label">შესრულებული</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-number accent-amber" id="remainingCount">0</span>
+          <span class="stat-label">დარჩენილი</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-bar-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🎯</div>
+        <p>დავალებები არ გაქვს. დაიწყე ახლავე!</p>
+      </div>
+
+      <!-- დავალებების სია -->
+      <ul id="taskList"></ul>
+
+      <!-- ქვედა ღილაკები -->
+      <div class="bottom-actions" id="bottomActions">
+        <button type="button" id="clearBtn" class="clear-btn">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M2 4h12M5 4V2h6v2M6 7v5M10 7v5M3 4l1 10h8l1-10"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          ყველას წაშლა
+        </button>
+        <button
+          type="button"
+          id="backupBtn"
+          class="backup-btn"
+          title="LocalStorage-დან აღდგენა"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M2 8a6 6 0 1 0 6-6"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M2 4v4h4"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          აღდგენა
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+
+    <!-- scripts -->
+    <script src="script.js"></script>
+  </body>
+</html>
